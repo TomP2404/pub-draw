@@ -148,7 +148,7 @@ const sync=async()=>{if(!host||!db||!ready||busy||!dirty)return;busy=true;const 
  try{await db.txn(t=>{const c=load(t||{});R=merge(b0,mine,c);R.rev=(c.rev||0)+1;return R});$('sv').textContent='Saved.';netmsg('')}catch(e){netmsg('No signal. Changes are kept on this phone and sent when it is back.')}
  if(R){S=merge(mine,S,R);base=R;dirty=J(S)!==J(base);keep();render();const nw=R.q.filter(q=>q.by===me&&!sent.has(q.id));const pg=R.ping&&R.ping.by===me&&!sent.has(R.ping.id);if(pg)sent.add(R.ping.id);if(nw.length||pg){nw.forEach(q=>sent.add(q.id));db.push?.()}}
  busy=false;if(!dirty&&T&&T.rev>base.rev)take(T);fresh();if(dirty){clearTimeout(timer);timer=setTimeout(sync,R?120:4000)}};
-const take=t=>{const f=!ready;ready=true;T=load(t||{});if(host&&!f&&(dirty||T.rev<base.rev))return;const was=S;if(host){S=dirty?merge(base,S,T):cl(T);base=cl(T);dirty=J(S)!==J(base);keep()}else S=cl(T);
+const take=t=>{const f=!ready;ready=true;if(f)netmsg('');T=load(t||{});if(host&&!f&&(dirty||T.rev<base.rev))return;const was=S;if(host){S=dirty?merge(base,S,T):cl(T);base=cl(T);dirty=J(S)!==J(base);keep()}else S=cl(T);
  if(f||(!host&&was.gen!==S.gen))seen=new Set(S.q.map(q=>q.id));if(f){all();show(S.pl.length||!host?'day':'draw');let b=0;try{b=localStorage.getItem(K+'b')}catch(e){}if(host&&b)setBig(true)}else render();fresh();pong();if(dirty)save()};
 const netmsg=t=>{$('net').textContent=t||(host?'You are an admin.':'Live. Updates by itself.')};
 // Redraw without throwing away what someone is typing
@@ -346,7 +346,7 @@ document.body.classList.add('v');all();show('day');$('net').textContent='Connect
   $('nx').textContent=force||done?'Close':'Not now';$('nb').hidden=!!no&&!force};
  $('ng').onclick=async()=>{const b=$('ng');b.disabled=true;try{if(await Notification.requestPermission()!=='granted'){panel(true);return}await on();try{localStorage.setItem(K+'np','1')}catch(e){}const g=await navigator.serviceWorker.ready;g.showNotification('You are all set',{body:'Forfeits will show up like this.',icon:'icon-192.png'});panel(true)}catch(e){$('nt').textContent='That did not work. Check your signal and try again.'}finally{b.disabled=false}};
  $('nx').onclick=()=>{$('nb').hidden=true;try{localStorage.setItem(K+'nx','1')}catch(e){}};$('nob').onclick=()=>{panel(true);scrollTo(0,0)};window.notePanel=panel}
-window.startGame=async d=>{notePanel();db=d;let f=false;try{f=localStorage.getItem(K+'h')==='1'}catch(e){}if(f){role(true);$('net').textContent='Connecting...';if(await db.resume()){db.admin(take);return}ready=false;role(false)}role(false);$('net').textContent='Connecting...';db.watch(t=>{if(!host){take(t);netmsg('')}},()=>{$('net').textContent='Cannot reach the game. Check your signal.'})};
+window.startGame=async d=>{notePanel();setTimeout(()=>{if(!ready)$('net').textContent='Still connecting. Check your signal, or close and reopen the page.'},12000);db=d;let f=false;try{f=localStorage.getItem(K+'h')==='1'}catch(e){}if(f){role(true);$('net').textContent='Connecting...';if(await db.resume()){db.admin(take);return}ready=false;role(false)}role(false);$('net').textContent='Connecting...';db.watch(t=>{if(!host){take(t);netmsg('')}},()=>{$('net').textContent='Cannot reach the game. Check your signal.'})};
 if(window.testBackend)startGame(window.testBackend);
 }</script>
 <script type="module">
