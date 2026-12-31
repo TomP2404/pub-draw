@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>New Year's Day pub draw</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Pub draw"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#081130">
+<meta name="build" content="ad595978"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Pub draw"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#081130">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -379,4 +379,10 @@ startGame({
  leave:()=>{while(un.length)un.pop()();F.onSnapshot(pub,()=>{});location.reload()}
 });
 }
-</script></body></html>
+</script><script>/*upd*/(()=>{const B=document.querySelector('meta[name=build]').content,T=Date.now();let bar=null;
+const look=async()=>{try{const t=await(await fetch('./?u='+Date.now(),{cache:'no-store'})).text(),m=t.match(/name="build" content="([^"]+)"/);if(!m||m[1]===B||bar)return;
+const go=()=>location.replace('./?v='+m[1]);
+if(Date.now()-T<8000&&!location.search.includes(m[1])&&!document.querySelector('dialog[open]'))return go();
+bar=document.createElement('button');bar.textContent='New version ready. Tap here to update.';bar.style.cssText='position:fixed;left:0;right:0;top:0;width:100%;z-index:9;border:0;border-radius:0;background:#ffcd00;color:#0f1d4a;font:800 17px system-ui;padding:calc(12px + env(safe-area-inset-top)) 12px 12px';bar.onclick=go;document.body.append(bar)}catch(e){}};
+look();setInterval(look,12e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()})})()</script>
+</body></html>
