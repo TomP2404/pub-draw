@@ -94,7 +94,7 @@ body.big{overflow:hidden}#aw{margin-inline:auto}body.big #al{width:min(92vw,900p
 <div><h2 style="margin-top:32px">Announcements</h2><p>Forfeits pop up here while this page is open and your screen is on. If you are an admin, use the bell and voice on one phone only.</p>
 <label class="chk"><input type="checkbox" id="snd">Bell on this phone</label><label class="chk"><input type="checkbox" id="voi">Read it out loud</label>
 <div class="h"><label for="ev">Surprise forfeits, up to 6:20pm</label><select id="ev"><option value="0">Off</option><option value="20">Every 20 minutes</option><option value="60">Every hour</option></select>
-<div class="r"><button class="go" id="now">Forfeit now</button><button id="nowe">Everyone forfeit now</button><button id="test">Test the alert</button></div></div></div>
+<div class="r"><button class="go" id="now">Forfeit now</button><button id="nowe">Everyone forfeit now</button><button id="test">Test the bell and every phone</button></div></div></div>
 <p id="msg" role="status" style="font-weight:600"></p>
 <h2 style="margin:32px 0 14px">Running order</h2>
 <div class="st"><time>3:00</time><div><h3>29 games kick off</h3><p>A red card means a forfeit for everyone who has that club.</p><div class="h"><label for="red">Red card for</label><select id="red"></select></div><div class="out" id="or"></div><button class="go h" data-a="red">Announce</button></div></div>
@@ -125,7 +125,7 @@ const UN=x=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x),c=>c.cha
 const FL=()=>UN('W3siayI6ImRvd24iLCJkIjoxLCJ0IjoiRG93biB5b3VyIGRyaW5rLiBCdXkgYSBmcmVzaCBvbmUgaWYgaXQgaXMgdW5kZXIgYSB0aGlyZCBmdWxsLiJ9LHsiayI6ImRyaW5rIiwidCI6IkRyaW5rISJ9LHsiayI6InNob3QiLCJ0IjoiQnV5IHtuYW1lfSBhIHNob3QuIn0seyJrIjoiZ2lmdCIsInQiOiJCdXkgYSByYW5kb20gcGVyc29uIGluIHRoZSBwdWIgYSBkcmluay4gQXNrIHRoZW0gZmlyc3QuIn0seyJrIjoiYmV0IiwidCI6IlB1dCBhIMKjNSBiZXQgb24gZm9yIHtuYW1lfSwgcGFpZCBmcm9tIHRoZSBwb3QuIn0seyJrIjoiYWkiLCJ0IjoiQXNrIE1hdHR5IGFib3V0IEFJIGFuZCBrZWVwIHRoZSBjaGF0IGdvaW5nIGZvciA1IG1pbnV0ZXMuIn0seyJrIjoibGVlZHMiLCJ0IjoiU3RhbmQgb24gYSBjaGFpciBhbmQgYW5ub3VuY2UgdGhlIExlZWRzIGxpbmUtdXAuIn0seyJrIjoiIiwidCI6Ik5hbWUgMTAgQ2hhbXBpb25zaGlwIGNsdWJzIGluIDMwIHNlY29uZHMsIG5vIHBob25lLiBGYWlsIGFuZCBidXkgdGhlIHRhYmxlIGNyaXNwcy4ifSx7ImsiOiJwbGFuayIsInQiOiJQbGFuayBmb3IgMSBtaW51dGUuIn1d');
 const GL=()=>UN('W3sidCI6IkFueW9uZSB3ZWFyaW5nIGplYW5zIGRyaW5rcy4iLCJ3IjoxfSx7InQiOiJBbnlvbmUgd2VhcmluZyByZWQgc2l0cyBzb21ld2hlcmUgZWxzZSBmb3IgNSBtaW51dGVzIHRvIHRoaW5rIGFib3V0IHRoZWlyIHdhcmRyb2JlLiJ9LHsidCI6IkFueW9uZSBpbiB3aGl0ZSB0cmFpbmVycyBkcmlua3MuIiwidyI6MX0seyJ0IjoiQW55b25lIGluIGEgTGVlZHMgc2hpcnQgc3RhcnRzIGEgc29uZy4gQW55b25lIG5vdCBpbiBvbmUgZHJpbmtzLiIsInciOjF9LHsidCI6IkFueW9uZSB3ZWFyaW5nIHNvbWV0aGluZyB0aGV5IGdvdCBmb3IgQ2hyaXN0bWFzIHN0YW5kcyB1cCBhbmQgbW9kZWxzIGl0LiJ9LHsidCI6Ikxvd2VzdCBwaG9uZSBiYXR0ZXJ5IGJ1eXMgY3Jpc3BzLiIsInciOjF9LHsidCI6IkFueW9uZSB3aG8gaGFzIGFscmVhZHkgYnJva2VuIGEgTmV3IFllYXIncyByZXNvbHV0aW9uIGNvbmZlc3NlcyBpdCwgdGhlbiBkcmlua3MuIn0seyJ0IjoiQW55b25lIHdobyBoYXMgY2hlY2tlZCBhIGJldCB0b2RheSBkcmlua3MuIn1d');
 const PRIV=['fl','gl','plan','big','ev','names','nds'];
-const blank=()=>({gen:0,rev:0,names:'',nds:[],pl:[],sc:{},off:{},fin:{},su:'',reds:[],ht:'',g2:'',buy:'10',big:UN('IkthcmFva2UhIFRoZSB3aW5uZXIgcGlja3MgeW91ciBzb25nLiI='),ev:'20',fl:FL(),gl:GL(),plan:[],q:[],fired:{}});
+const blank=()=>({gen:0,rev:0,names:'',nds:[],pl:[],sc:{},off:{},fin:{},su:'',reds:[],ht:'',g2:'',buy:'10',big:UN('IkthcmFva2UhIFRoZSB3aW5uZXIgcGlja3MgeW91ciBzb25nLiI='),ev:'20',fl:FL(),gl:GL(),plan:[],q:[],fired:{},ping:null});
 const J=JSON.stringify,cl=x=>JSON.parse(J(x)),load=o=>({...blank(),...o});
 let RED='';
 // Three-way merge: what this phone changed since the last sync goes on top of what the others have saved
@@ -146,10 +146,10 @@ const keep=()=>{if(host)try{localStorage.setItem(K,J({S,base}))}catch(e){}};
 const save=()=>{if(!host)return;dirty=true;keep();clearTimeout(timer);timer=setTimeout(sync,120)};
 const sync=async()=>{if(!host||!db||!ready||busy||!dirty)return;busy=true;const mine=cl(S),b0=cl(base);let R=null;
  try{await db.txn(t=>{const c=load(t||{});R=merge(b0,mine,c);R.rev=(c.rev||0)+1;return R});$('sv').textContent='Saved.';netmsg('')}catch(e){netmsg('No signal. Changes are kept on this phone and sent when it is back.')}
- if(R){S=merge(mine,S,R);base=R;dirty=J(S)!==J(base);keep();render();const nw=R.q.filter(q=>q.by===me&&!sent.has(q.id));if(nw.length){nw.forEach(q=>sent.add(q.id));db.push?.()}}
+ if(R){S=merge(mine,S,R);base=R;dirty=J(S)!==J(base);keep();render();const nw=R.q.filter(q=>q.by===me&&!sent.has(q.id));const pg=R.ping&&R.ping.by===me&&!sent.has(R.ping.id);if(pg)sent.add(R.ping.id);if(nw.length||pg){nw.forEach(q=>sent.add(q.id));db.push?.()}}
  busy=false;if(!dirty&&T&&T.rev>base.rev)take(T);fresh();if(dirty){clearTimeout(timer);timer=setTimeout(sync,R?120:4000)}};
 const take=t=>{const f=!ready;ready=true;T=load(t||{});if(host&&!f&&(dirty||T.rev<base.rev))return;const was=S;if(host){S=dirty?merge(base,S,T):cl(T);base=cl(T);dirty=J(S)!==J(base);keep()}else S=cl(T);
- if(f||(!host&&was.gen!==S.gen))seen=new Set(S.q.map(q=>q.id));if(f){all();show(S.pl.length||!host?'day':'draw');let b=0;try{b=localStorage.getItem(K+'b')}catch(e){}if(host&&b)setBig(true)}else render();fresh();if(dirty)save()};
+ if(f||(!host&&was.gen!==S.gen))seen=new Set(S.q.map(q=>q.id));if(f){all();show(S.pl.length||!host?'day':'draw');let b=0;try{b=localStorage.getItem(K+'b')}catch(e){}if(host&&b)setBig(true)}else render();fresh();pong();if(dirty)save()};
 const netmsg=t=>{$('net').textContent=t||(host?'You are an admin.':'Live. Updates by itself.')};
 // Redraw without throwing away what someone is typing
 let late=false;const typing=()=>{const a=document.activeElement;return a&&a.matches('main input:not([type=checkbox]),main textarea,main select')};
@@ -241,11 +241,11 @@ const offl=()=>$('net').textContent.startsWith('No signal');
 let seen=new Set(S.q.map(q=>q.id)),wait=[],cur=null,ac=null;const L={snd:false,voi:false};try{Object.assign(L,JSON.parse(localStorage.getItem(K+'s')||'{}'))}catch(e){}
 const unlock=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();if(!spoke&&window.speechSynthesis){spoke=true;speechSynthesis.speak(new SpeechSynthesisUtterance(''))}}catch(e){}};
 for(const x of['pointerdown','keydown'])addEventListener(x,unlock,true);
-const bell=()=>{try{navigator.vibrate?.([300,120,300])}catch(e){}if(!L.snd||!ac||ac.state!=='running')return;for(const at of[0,.45,.9])for(const[f,g]of[[880,.4],[1760,.22],[2637,.14],[3729,.07]]){const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.4)}};
-let again=false,shut;const next=()=>{again=false;clearTimeout(shut);cur=wait.shift()||null;if(cur&&cur.k!=='test')shut=setTimeout(next,window.TEST?5000:25000);if(!cur){$('al').close();try{window.speechSynthesis?.cancel()}catch(e){}return}
+const bell=()=>{const hear=L.snd||loud;try{navigator.vibrate?.([300,120,300])}catch(e){}if(!hear||!ac||ac.state!=='running')return;for(const at of[0,.45,.9])for(const[f,g]of[[880,.4],[1760,.22],[2637,.14],[3729,.07]]){const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.4)}};
+let again=false,shut;const next=()=>{again=false;clearTimeout(shut);cur=wait.shift()||null;if(cur)shut=setTimeout(next,window.TEST?5000:25000);if(!cur){$('al').close();try{window.speechSynthesis?.cancel()}catch(e){}return}
  $('aw').textContent=(cur.k==='test'?'':`${cur.at} forfeit: `)+cur.why+(wait.length?`. ${wait.length} more to come`:'');$('an').textContent=cur.n;$('at').textContent=cur.t;
  $('ae').hidden=!(host&&cur.late&&!cur.done);$('ln').hidden=!host||cur.k==='test';$('as').hidden=BIG||['big','test','all'].includes(cur.k);$('ac').hidden=BIG;if(!$('al').open)$('al').showModal();bell();
- const c=cur;if(L.voi&&tts)setTimeout(()=>{if(cur===c)Promise.resolve(tts.speak(c.k==='test'?c.t:c.k==='all'?`Everyone! ${c.t}`:`Forfeit for ${c.n}! ${c.t}`)).catch(()=>{})},1700)};
+ const c=cur,vo=L.voi||loud;loud=false;if(vo&&tts)setTimeout(()=>{if(cur===c)Promise.resolve(tts.speak(c.k==='test'?c.t:c.k==='all'?`Everyone! ${c.t}`:`Forfeit for ${c.n}! ${c.t}`)).catch(()=>{})},1700)};
 const fresh=()=>{if(host&&db&&ready&&(dirty||busy)&&!offl())return;const n=S.q.filter(q=>!seen.has(q.id));wait=wait.filter(w=>!w.id||!S.q.find(q=>q.id===w.id)?.done);if(host&&cur?.id&&!again&&S.q.find(q=>q.id===cur.id)?.done)next();for(const q of n){seen.add(q.id);if(q.done)continue;if(q.k==='leeds'){if(cur)wait.unshift(cur);wait.unshift(q);cur=null}else wait.push(q)}if(!cur&&wait.length)next()};
 const finish=id=>{const q=S.q.find(q=>q.id===id);if(q){q.done=1;q.da=clock();save();logs()}};
 $('ad').onclick=()=>next();$('ln').onclick=()=>{finish(cur.id);next()};$('al').oncancel=e=>{e.preventDefault();next()};
@@ -255,9 +255,11 @@ $('ac').onclick=e=>clip(e.target,`*FORFEIT: ${cur.n}*${cur.at?' at '+cur.at:''}\
 $('log').onclick=e=>{const d=e.target.dataset;if(d.e)escq(d.e);if(d.o){const q=S.q.find(q=>q.id===d.o);if(q){wait.unshift(q);next()}}};
 $('log').onchange=e=>{const q=S.q.find(q=>q.id===e.target.dataset.d);if(q){q.done=e.target.checked?1:0;q.da=q.done?clock():'';if(!q.done)q.esc=0;save();logs()}};
 $('cl').onclick=e=>clip(e.target,'*Forfeits still to do*\n'+S.q.filter(q=>!q.done).map(q=>`${q.at} *${q.n}*: ${q.t} (${q.why})`).join('\n'),'Copy the list for WhatsApp');
-$('now').onclick=()=>{if(!S.pl.length)return say('Deal the clubs first.');add(make(rnd(),'surprise forfeit'));save();btns();logs();fresh()};
+$('now').onclick=()=>{if(!S.pl.length)return say('Deal the clubs on the Draw tab first. To try the sound and notifications, use the test button.');add(make(rnd(),'surprise forfeit'));save();btns();logs();fresh()};
 $('nowe').onclick=()=>{const c=S.gl.map((g,i)=>i).filter(i=>S.gl[i].t.trim());if(!S.pl.length||!c.length)return say('Deal the clubs first.');every(least(c,i=>S.q.filter(q=>q.f===S.gl[i].t).length));save();logs();fresh()};
-$('test').onclick=()=>{unlock();wait.push({id:'',k:'test',n:'Test',t:'If you can hear this at the bar, you are ready.',why:'Just a test'});if(!cur)next()};
+const TT={id:'',k:'test',n:'Test',t:'This is a test. If you can hear this at the bar, you are ready.',why:'Just a test'};let pinged='',loud=false;
+$('test').onclick=()=>{unlock();loud=true;S.ping={id:nid(),by:me,ts:Date.now()};pinged=S.ping.id;save();say('Test sent. Every open screen and every phone with notifications on should get it.');wait=wait.filter(w=>w.k!=='test');wait.push({...TT});if(!cur)next()};
+const pong=()=>{const p=S.ping;if(!p||p.id===pinged)return;pinged=p.id;if(Math.abs(Date.now()-p.ts)>90000)return;wait.push({...TT});if(!cur)next()};
 for(const k of['snd','voi']){$(k).checked=L[k];$(k).onchange=e=>{L[k]=e.target.checked;try{localStorage.setItem(K+'s',JSON.stringify(L))}catch(x){}}}
 $('day').addEventListener('click',e=>{const a=e.target.dataset?.a;if(a)fire(a)});
 const SY=window.speechSynthesis,tts=SY?{stop:()=>SY.cancel(),speak:t=>{SY.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;SY.speak(u)}}:null;let spoke=false;
