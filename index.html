@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>New Year's Day pub draw</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Pub draw"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#081130">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme]{color-scheme:dark;--bg:#0f1d4a;--ink:#fff;--soft:#1a2c66;--line:#3f5497;--ox:#fff;--brass:#ffcd00;--mute:#bcc8ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:26px}h3{margin:0;font-size:18px;line-height:1.25}p{margin:8px 0;max-width:62ch}
+main,.in{max-width:860px;margin:auto;padding-inline:max(16px,3vw)}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);padding:8px 12px}
+textarea,select,input.w{width:100%}textarea{resize:vertical}
+button{font-weight:600;cursor:pointer}button.go{background:var(--brass);border-color:var(--brass);color:#0f1d4a;font-weight:800}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+label{display:block;font-weight:600;margin:14px 0 4px}.m{color:var(--mute);font-size:14px}.r{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#0f1d4a;color:#fff;border-bottom:6px solid #fff;box-shadow:inset 0 -6px var(--brass)}header .in{display:flex;align-items:center;gap:20px;padding-block:22px}
+header h1{font-size:clamp(30px,8vw,48px)}header p{margin:8px 0 0}header svg{width:clamp(88px,24vw,140px);flex:none}
+nav{position:sticky;top:0;z-index:2;background:#081130}nav .in{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding-inline:0}
+nav button{border:0;border-radius:0;background:none;color:#fff;padding:8px 2px;font-size:14px}nav button[aria-selected=true]{background:var(--brass);color:#0f1d4a}
+section{padding-block:24px 60px}
+</style>
+<header><div class="in"><div><h1>New Year's Day pub draw</h1><p>Five clubs each, 30 games, forfeits all afternoon. Friday 1 January 2027.</p></div>
+<svg viewBox="0 0 140 150" aria-hidden="true"><path d="M8 12H132" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M38 14V32M102 14V32" stroke="#ffcd00" stroke-width="4"/><path d="M18 32H122V108Q122 126 70 144Q18 126 18 108Z" fill="#ffcd00"/><path d="M26 40H114V106Q114 120 70 135Q26 120 26 106Z" fill="#081130"/><circle cx="70" cy="84" r="34" fill="#fff"/><path d="M70 118A34 34 0 0 0 98 65A42 42 0 0 1 48 110A34 34 0 0 0 70 118Z" fill="#c3cde9"/><path d="M70 70L83 80L78 95H62L57 80ZM70 70V52M83 80L101 74M78 95L88 111M62 95L52 111M57 80L39 74" fill="#0f1d4a" stroke="#0f1d4a" stroke-width="3" stroke-linejoin="round"/></svg></div></header>
+<nav><div class="in" role="tablist" id="tabs"><button role="tab" data-t="draw">Draw</button><button role="tab" class="h" data-t="fo">Forfeits</button><button role="tab" data-t="day">Live</button><button role="tab" data-t="sc">Scores</button><button role="tab" data-t="tab">Table</button></div></nav>
+<div class="in" id="bar"><p id="net" role="status"></p><button id="nob" hidden>Notifications</button><button id="login">Admin</button><button id="qrb">QR code</button></div>
+<style>
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px;margin:16px 0}.pl div{background:var(--soft);padding:10px;border-radius:8px}.pl input{width:100%;font-weight:800}.pl p{margin:6px 2px 0;font-size:15px}
+#nb{background:#fff;color:#0f1d4a;border-radius:12px;padding:18px;margin-top:16px}#nb ol{margin:8px 0;padding-left:24px}#nb li{margin:8px 0}#nb #nx{background:#fff;border-color:#0f1d4a}
+#bar{display:flex;gap:8px;align-items:center;padding-top:14px}#net{flex:1;margin:0;font-size:14px;color:var(--mute)}#bar button{min-height:40px;padding:6px 12px;font-size:14px}
+#pin,#qr{padding:22px;border:4px solid var(--brass)}#qr svg{width:min(70vw,360px);display:block;margin:14px auto;border-radius:10px}#qr p{text-align:center}
+.st{display:grid;grid-template-columns:58px 1fr;gap:12px;padding-block:18px;border-top:1px solid var(--line)}.st time{font:400 18px/1.25 "Alfa Slab One",serif}
+.out{background:#fff;color:#0f1d4a;border-radius:8px;padding:10px 14px;margin:10px 0}.out:empty{display:none}.out p{margin:4px 0}.out b{font-weight:800}
+.min{width:90px}
+#how{background:var(--soft);border-radius:10px;padding:4px 16px;margin-bottom:28px}#how summary{font:400 24px/1.2 "Alfa Slab One",serif;padding:12px 0;cursor:pointer}#how h3{margin-top:16px}#how ol{margin:8px 0 14px;padding-left:22px}#how li{margin:8px 0;max-width:62ch}
+.pzr{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.pzr b{font:400 22px/1.2 "Alfa Slab One",serif}
+.chk{display:flex;align-items:center;gap:8px;font-weight:400;margin:6px 0 0;min-height:44px}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--brass);flex:none}
+.f{background:var(--soft);border-radius:8px;padding:10px;margin:10px 0}.f .r{margin:4px 0 0;justify-content:space-between;align-items:center}
+#log{width:100%;border-collapse:collapse;font-size:16px}#log th{text-align:left;font-size:14px;color:var(--mute);padding:6px 6px 6px 0}#log td{border-top:1px solid var(--line);padding:10px 8px 10px 0;vertical-align:top;overflow-wrap:anywhere}#log td:first-child,#log th:first-child{width:48px}#log td:nth-child(2){width:30%;font-weight:800}#log input{width:28px;height:28px;min-height:0;margin:0;accent-color:var(--brass)}#log .d td{color:var(--mute)}#log .d span:not(.m){text-decoration:line-through}.tm{color:var(--brass)}#log .d .tm{color:inherit}#log button{margin-top:6px}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:min(94vw,560px);max-height:90vh;border-radius:14px;overflow:auto}dialog::backdrop{background:#050a1eee}
+#al{background:#0f1d4a;color:#fff;border:6px solid var(--brass);text-align:center;padding:24px 18px}#al h2{font-size:clamp(34px,11vw,56px);color:var(--brass);overflow-wrap:anywhere;margin:8px 0}#at{font-size:23px;line-height:1.3;font-weight:600;margin:12px auto}#al .r{justify-content:center;margin-top:20px}#al button:not(.go){background:#081130;border-color:#6f83c9}
+body.v .h{display:none!important}
+.g{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px minmax(0,1fr);gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);line-height:1.2}.g>:first-child{text-align:right}.gb{background:var(--soft);padding:6px;font-size:clamp(13px,3.7vw,16px);line-height:1.15;text-align:left;width:100%}.gb:active{background:var(--brass);color:#0f1d4a}.g input{padding:4px;text-align:center;font-weight:800;width:44px}.g em{grid-column:2/4;text-align:center;font-size:14px}
+#sc h3{margin-top:24px}
+.t{display:grid;grid-template-columns:34px minmax(0,1fr) 56px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.t>b:last-child,.t>b:first-child{font:400 22px/1.2 "Alfa Slab One",serif}.t>b:last-child{text-align:right}.t p{margin:2px 0;font-size:14px;color:var(--mute)}.t.top{background:var(--brass);color:#0f1d4a;padding-inline:10px;border-radius:8px}.t.top p{color:#0f1d4a}
+</style>
+<main>
+<div id="nb" hidden><h2>Get forfeit notifications</h2><p id="nt"></p><ol id="ns" hidden></ol><div class="r"><button class="go" id="ng" hidden>Turn on notifications</button><button id="nx">Not now</button></div></div>
+<section id="draw">
+<details id="how" open><summary>How it works</summary>
+<p><strong>In short:</strong> you get five football clubs. When they do well you score points towards a cash prize. When they do badly you get a forfeit.</p>
+<h3>For everyone</h3>
+<ol><li><b>Pay in.</b> <span id="hb"></span> each goes in the pot.</li>
+<li><b>Get five clubs.</b> They are drawn at random. Other people may have the same ones.</li>
+<li><b>Score points.</b> Each club gets 3 for a win, 1 for a draw and 1 for every goal it scores.</li>
+<li><b>Get a goal minute.</b> This is for the 5:30 game. If your minute is closest to the first goal, you win cash. If it is furthest away, you do a forfeit.</li>
+<li><b>Do your forfeits.</b> You get one if your club has a red card, is losing by most at half-time in the 3pm games, or has the heaviest 3pm defeat. <span id="hs"></span> Some are for everyone at once. At 6:45pm exactly, one random player stands on a chair and reads out the Leeds team.</li>
+<li><b>Do not be late.</b> Turn up after 3:30pm and you get a forfeit straight away, unless you get one of Beth's quiz questions right.</li>
+<li><b>Win or lose at 6:30pm.</b> The top three on points win cash. Last place does the big forfeit. The Burnley game counts as it stands at that point.</li></ol>
+<div class="h"><h3>If you are running it</h3>
+<ol><li><b>Before the day:</b> type the names in below, deal the clubs and send them round on WhatsApp. Then check your list on the Forfeits tab.</li>
+<li><b>On the day:</b> leave the Live tab open with the volume up. Work down the running order, put in what happened and tap Announce. Tick forfeits off in the table as they are done.</li>
+<li><b>During the games:</b> tap clubs on the Scores tab as they score, and mark the games as over at full time. The table adds itself up.</li></ol></div></details>
+<div id="pre"><h2>Who's playing?</h2><p>One name per line. Everyone is dealt five random clubs, spread evenly. More than one person can have the same club.</p>
+<label for="names">Players</label><textarea id="names" rows="8" autocomplete="off"></textarea><p class="m" id="cnt"></p><div class="r"><button class="go" id="deal">Deal five clubs each</button></div></div>
+<p id="nod" hidden>The draw has not been done yet. Clubs will appear here when it is.</p><div id="post"><h2>The draw</h2><p id="sum"></p><div class="r h"><button class="go" id="copy">Copy for WhatsApp</button><button id="redo">Start again</button></div>
+<div class="h"><label for="late">Add a latecomer</label><div class="r"><input id="late" autocomplete="off" style="flex:1"><button id="addl">Add</button></div></div>
+<div class="pl" id="pl"></div></div>
+<div><h2 style="margin-top:36px">Pot and prizes</h2>
+<label for="buy">Buy-in each, £</label><input class="min" id="buy" inputmode="numeric" maxlength="3"><div id="pz"></div><p class="m" id="sv"></p></div>
+</section>
+<section id="fo"><h2>Forfeits</h2><p>Drawn at random. The two drinking ones come up most. Write {name} and a random player's name goes there.</p>
+<p class="m" id="potl"></p>
+<div id="fl"></div><div class="r h"><button id="addf">Add a forfeit</button></div>
+<h2 style="margin-top:36px">Forfeits for everyone</h2><p>These appear at random times between 3pm and 6:15pm. Each one comes up once, and the ones marked "Twice" come up again at least an hour later.</p><div id="gl"></div><div class="r h"><button id="addg">Add one for everyone</button></div><p class="m" id="gc"></p>
+<label for="big">Big forfeit, bottom of the table</label><input class="w" id="big"></section>
+<section id="day">
+<h2>Who owes a forfeit</h2><p id="lc"></p><table id="log"></table><div class="r h"><button id="cl">Copy the list for WhatsApp</button></div>
+<div><h2 style="margin-top:32px">Announcements</h2><p>Forfeits pop up here while this page is open and your screen is on. If you are an admin, use the bell and voice on one phone only.</p>
+<label class="chk"><input type="checkbox" id="snd">Bell on this phone</label><label class="chk"><input type="checkbox" id="voi">Read it out loud</label>
+<div class="h"><label for="ev">Surprise forfeits, up to 6:20pm</label><select id="ev"><option value="0">Off</option><option value="20">Every 20 minutes</option><option value="60">Every hour</option></select>
+<div class="r"><button class="go" id="now">Forfeit now</button><button id="nowe">Everyone forfeit now</button><button id="test">Test the alert</button></div></div></div>
+<p id="msg" role="status" style="font-weight:600"></p>
+<h2 style="margin:32px 0 14px">Running order</h2>
+<div class="st"><time>3:00</time><div><h3>29 games kick off</h3><p>A red card means a forfeit for everyone who has that club.</p><div class="h"><label for="red">Red card for</label><select id="red"></select></div><div class="out" id="or"></div><button class="go h" data-a="red">Announce</button></div></div>
+<div class="st"><time>3:30</time><div><h3>Late arrivals</h3><p>Anyone who turns up after 3:30pm gets a forfeit straight away. Get one of Beth's quiz questions right and they escape it.</p><p class="h m">Tick "Not here yet" on the Draw tab for anyone missing. They are listed here, and get no surprise forfeits until they arrive.</p><div class="r h" id="ls"></div></div></div>
+<div class="st"><time>3:45</time><div><h3>Half-time check</h3><p>Everyone with the club losing by most does a forfeit. If level, it is the club that has conceded more, then cut cards.</p><div class="h"><label for="ht">Club losing by most</label><select id="ht"></select></div><div class="out" id="oh"></div><button class="go h" data-a="ht">Announce</button></div></div>
+<div class="st"><time>4:55</time><div><h3>Full time</h3><p>On the Scores tab, tap "3pm games are over". The biggest win earns a prize, and the heaviest defeat earns forfeits.</p><div class="out" id="of"></div><button class="go h" data-a="ft">Announce</button></div></div>
+<div class="st"><time>5:30</time><div><h3>Burnley v Sheff Utd</h3><p>Everyone has a goal minute from the draw. Closest to the first goal wins cash, furthest does a forfeit. Only goals before 6:30pm count. The score at 6:30pm goes in the final table.</p><div class="h"><label for="g2">First goal, minute</label><div class="r"><input class="min" id="g2" inputmode="numeric" maxlength="2"><button id="n2" hidden>No goals</button></div></div><div class="out" id="o2"></div><button class="go h" data-a="g2">Announce</button></div></div>
+<div class="st"><time>6:30</time><div><h3>Final table and the big forfeit</h3><p>Lock the Burnley score on the Scores tab, then announce. The top three get paid. Bottom does the big forfeit.</p><div class="out" id="oe"></div><button class="go h" data-a="end">Announce</button></div></div>
+<div class="st"><time>6:45</time><div><h3>Leeds line-up is out</h3><p>One random player stands on a chair and reads out the team. This goes off by itself at 6:45pm exactly, once. Then it is off to the football.</p></div></div>
+<p class="m">Stoppage time counts as minute 45 or 90.</p>
+</section>
+<section id="sc"><h2>Scores</h2><p>3 points for a win, 1 for a draw, plus 1 for every goal. A postponed game is worth 1 point to each club.</p><p id="prog" style="font-weight:800"></p><div class="h"><p>Tap a club when it scores, or type the score. Then mark the games as over at full time.</p><div class="r" id="fin"></div><p id="fm" role="status"></p><label for="off">Mark a game postponed, or undo it</label><select id="off"></select></div><div id="gs"></div></section>
+<section id="tab"><h2>The table</h2><p id="tp"></p><div id="tb"></div></section>
+</main>
+<dialog id="pin"><form id="pinf"><h2>Admin sign-in</h2><p>Admins can add scores, announce forfeits and tick them off. Players do not need this.</p><label for="pw">PIN</label><input class="w" id="pw" type="password" autocomplete="off"><p id="pinm" role="status"></p><div class="r"><button class="go">Sign in</button><button type="button" id="pinx">Cancel</button></div></form></dialog>
+<dialog id="qr"><h2>Scan to join in</h2><p>See your clubs, the scores and the table, and get a notification for every forfeit.</p><svg viewBox="0 0 280 280" class="segno"><g transform="scale(8)"><path fill="#fff" d="M0 0h35v35h-35z"/><path class="qrline" stroke="#0f1d4a" d="M3 3.5h7m1 0h1m1 0h2m3 0h1m2 0h3m1 0h7m-29 1h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m5 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m4 0h3m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h4m3 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h2m2 0h1m2 0h3m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m3 0h6m2 0h1m-21 1h1m1 0h2m1 0h3m2 0h1m1 0h3m2 0h2m3 0h1m2 0h1m1 0h2m-29 1h1m1 0h1m1 0h1m2 0h3m2 0h1m3 0h5m1 0h1m1 0h1m3 0h1m-29 1h1m1 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m2 0h2m-27 1h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h1m1 0h3m7 0h1m-28 1h1m3 0h3m1 0h3m3 0h1m1 0h1m2 0h2m1 0h1m1 0h2m-27 1h1m2 0h1m3 0h2m2 0h3m1 0h2m2 0h1m1 0h2m3 0h3m-29 1h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m1 0h8m2 0h3m-29 1h1m1 0h3m2 0h2m1 0h1m1 0h2m7 0h1m1 0h1m3 0h1m-27 1h1m1 0h4m3 0h1m1 0h1m3 0h1m2 0h2m2 0h3m1 0h1m-25 1h2m3 0h4m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m-28 1h1m1 0h3m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h1m-24 1h1m3 0h1m1 0h2m1 0h1m3 0h4m4 0h1m1 0h1m-26 1h1m2 0h1m1 0h3m1 0h1m1 0h2m2 0h11m-19 1h4m1 0h2m1 0h1m3 0h1m3 0h5m-29 1h7m1 0h1m2 0h3m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m1 0h1m1 0h1m7 0h1m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m4 0h2m1 0h2m4 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h6m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h3m5 0h1m3 0h2m1 0h1m-28 1h7m1 0h1m3 0h2m4 0h1m1 0h1m4 0h1m1 0h1"/></g></svg><p>tomp2404.github.io/pub-draw</p><div class="r" style="justify-content:center"><button class="go" id="qrx">Close</button></div></dialog>
+<dialog id="al" aria-labelledby="an"><p id="aw"></p><h2 id="an"></h2><p id="at"></p><div class="r"><button class="go" id="ad">Done</button><button id="ae" hidden>Quiz question right</button><button id="ln">Later</button><button class="h" id="as">Swap it</button><button class="h" id="ac">Copy for WhatsApp</button></div></dialog>
+
+<script>window.PUSHKEY='';{
+const G=[...`Birmingham,Portsmouth;Bristol City,West Ham;Derby,Blackburn;Middlesbrough,Preston;Norwich,Lincoln;Southampton,Cardiff;Swansea,Charlton;Watford,QPR;West Brom,Stoke;Wrexham,Bolton`.split(';').map(x=>[1,'3pm',...x.split(',')]),[1,'5:30','Burnley','Sheff Utd'],
+...`AFC Wimbledon,Peterborough;Barnsley,Notts County;Blackpool,Doncaster;Bromley,Stevenage;Leyton Orient,Oxford;Reading,MK Dons;Sheff Wed,Huddersfield;Wigan,Bradford;Wycombe,Leicester`.split(';').map(x=>[2,'3pm',...x.split(',')]),
+...`Accrington,Shrewsbury;Colchester,Rotherham;Crewe,Oldham;Grimsby,Tranmere;Newport,Barnet;Port Vale,Fleetwood;Rochdale,Chesterfield;Swindon,Crawley;Walsall,Cheltenham;York,Salford`.split(';').map(x=>[3,'3pm',...x.split(',')])];
+const C=G.flatMap(g=>[g[2],g[3]]),$=i=>document.getElementById(i),K='nyd27b',DIV=['','Championship','League One','League Two'];
+const E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const FL=()=>[
+{k:'down',d:1,t:'Down your drink. Buy a fresh one if it is under a third full.'},{k:'drink',t:'Drink!'},
+{k:'shot',t:'Buy {name} a shot.'},{k:'gift',t:'Buy a random person in the pub a drink. Ask them first.'},{k:'bet',t:'Put a £5 bet on for {name}, paid from the pot.'},
+{k:'ai',t:'Ask Matty about AI and keep the chat going for 5 minutes.'},{k:'leeds',t:'Stand on a chair and announce the Leeds line-up.'},
+{k:'',t:'Name 10 Championship clubs in 30 seconds, no phone. Fail and buy the table crisps.'},{k:'plank',t:'Plank for 1 minute.'}];
+const GL=()=>[{t:'Anyone wearing jeans drinks.',w:1},{t:'Anyone wearing red sits somewhere else for 5 minutes to think about their wardrobe.'},{t:'Anyone in white trainers drinks.',w:1},{t:'Anyone in a Leeds shirt starts a song. Anyone not in one drinks.',w:1},{t:'Anyone wearing something they got for Christmas stands up and models it.'},{t:'Lowest phone battery buys crisps.',w:1},{t:"Anyone who has already broken a New Year's resolution confesses it, then drinks."},{t:'Anyone who has checked a bet today drinks.'}];
+const PRIV=['fl','gl','plan','big','ev','names','nds'];
+const blank=()=>({gen:0,rev:0,names:'',nds:[],pl:[],sc:{},off:{},fin:{},su:'',reds:[],ht:'',g2:'',buy:'10',big:'Karaoke! The winner picks your song.',ev:'20',fl:FL(),gl:GL(),plan:[],q:[],fired:{}});
+const J=JSON.stringify,cl=x=>JSON.parse(J(x)),load=o=>({...blank(),...o});
+let RED='';
+// Three-way merge: what this phone changed since the last sync goes on top of what the others have saved
+const mapM=(b,m,t)=>{const o={...t};for(const k of new Set([...Object.keys(b||{}),...Object.keys(m||{})]))if(J((m||{})[k])!==J((b||{})[k])){if(m[k]===undefined)delete o[k];else if(Array.isArray(m[k])&&m[k].length===2&&Array.isArray(t[k]))o[k]=[0,1].map(j=>{const z=((b||{})[k]||['',''])[j];return m[k][j]===z||(z===''&&m[k][j]==='0'&&t[k][j]!=='')?t[k][j]:m[k][j]});else o[k]=m[k]}return o};
+const merge=(b,m,t)=>{if(m.gen!==b.gen)return cl(m);if(t.gen!==b.gen)return cl(t);const o=cl(t),by=(a,id)=>(a||[]).find(x=>x.id===id);
+ for(const k in m){if(k==='rev'||J(m[k])===J(b[k]))continue;
+  if(['sc','off','fin','fired'].includes(k))o[k]=mapM(b[k],m[k],t[k]||{});
+  else if(k==='reds')for(const c of m.reds.slice(b.reds.length)){if(!t.reds.slice(b.reds.length).includes(c))o.reds.push(c)}
+  else if(k==='pl')for(const p of m.pl){const i=o.pl.findIndex(x=>x.id===p.id),z=by(b.pl,p.id);if(i>=0)o.pl[i]=z?mapM(z,p,o.pl[i]):o.pl[i];else if(!z)o.pl.push(cl(p))}
+  else if(k!=='q')o[k]=cl(m[k])}
+ const ix=i=>i===null||i===undefined||i<0?i:o.pl.findIndex(x=>x.id===m.pl[i]?.id);
+ for(const q of m.q){const i=o.q.findIndex(x=>x.id===q.id),z=by(b.q,q.id);if(i>=0){if(z&&J(z)!==J(q))o.q[i]=mapM(z,q,o.q[i])}else if(!z&&!(q.fk&&(t.fired||{})[q.fk]))o.q.push({...q,p:ix(q.p),to:ix(q.to)})}
+ return o};
+let S=blank(),tab='',doc=null,ready=false,timer,arm;
+const sent=new Set();let base=blank(),host=false,db=null,dirty=false,busy=false,want=false,T=null;
+try{const c=JSON.parse(localStorage.getItem(K)||'null');if(c){S=load(c.S);base=load(c.base);dirty=J(S)!==J(base)}}catch(e){}
+const keep=()=>{if(host)try{localStorage.setItem(K,J({S,base}))}catch(e){}};
+const save=()=>{if(!host)return;dirty=true;keep();clearTimeout(timer);timer=setTimeout(sync,120)};
+const sync=async()=>{if(!host||!db||!ready||busy||!dirty)return;busy=true;const mine=cl(S),b0=cl(base);let R=null;
+ try{await db.txn(t=>{const c=load(t||{});R=merge(b0,mine,c);R.rev=(c.rev||0)+1;return R});$('sv').textContent='Saved.';netmsg('')}catch(e){netmsg('No signal. Changes are kept on this phone and sent when it is back.')}
+ if(R){S=merge(mine,S,R);base=R;dirty=J(S)!==J(base);keep();render();const nw=R.q.filter(q=>q.by===me&&!sent.has(q.id));if(nw.length){nw.forEach(q=>sent.add(q.id));db.push?.()}}
+ busy=false;if(!dirty&&T&&T.rev>base.rev)take(T);fresh();if(dirty){clearTimeout(timer);timer=setTimeout(sync,R?120:4000)}};
+const take=t=>{const f=!ready;ready=true;T=load(t||{});if(host&&!f&&(dirty||T.rev<base.rev))return;const was=S;if(host){S=dirty?merge(base,S,T):cl(T);base=cl(T);dirty=J(S)!==J(base);keep()}else S=cl(T);
+ if(f||(!host&&was.gen!==S.gen))seen=new Set(S.q.map(q=>q.id));if(f){all();show(S.pl.length||!host?'day':'draw')}else render();fresh();if(dirty)save()};
+const netmsg=t=>{$('net').textContent=t||(host?'You are an admin.':'Live. Updates by itself.')};
+// Redraw without throwing away what someone is typing
+let late=false;const typing=()=>{const a=document.activeElement;return a&&a.matches('main input:not([type=checkbox]),main textarea,main select')};
+const render=()=>{if(typing()){late=true;logs();outs();fins();aways();vals()}else{late=false;all()}};
+const set=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=n=>[...Array(n).keys()];
+const list=()=>S.names.split('\n').map(x=>x.trim()).filter(Boolean);
+const own=c=>S.pl.filter(p=>p.c.includes(c));
+const who=c=>own(c).map(p=>E(p.n)).join(', ')||'nobody has them';
+const five=mine=>{const r=[...mine];while(r.length<5){const n=range(60).map(c=>S.pl.reduce((t,p)=>t+p.c.includes(c),0)),f=range(60).filter(c=>!r.includes(c)),m=Math.min(...f.map(c=>n[c]));r.push(shuf(f.filter(c=>n[c]===m))[0])}return r};
+const sc=i=>{const s=S.sc[i];return s&&s[0]!==''&&s[1]!==''&&!S.off[i]?[+s[0],+s[1]]:null};
+const near=(k,m)=>{const v=S[k];if(v===''||v==='0'||!S.pl.length)return null;const d=S.pl.map(p=>Math.abs(p[m]-v)),lo=Math.min(...d),hi=Math.max(...d);return{a:S.pl.filter((p,i)=>d[i]===lo),z:S.pl.filter((p,i)=>d[i]===hi)}};
+const table=()=>{return S.pl.map(p=>{let t=0,f=0;for(const c of p.c){const i=c>>1,s=sc(i);if(S.off[i])t++;else if(s){const a=s[c&1],b=s[1-(c&1)];f+=a;t+=a+(a>b?3:a===b?1:0)}}return{p,t,f}}).sort((x,y)=>y.t-x.t||y.f-x.f||x.p.n.localeCompare(y.p.n))};
+const clock=()=>{const d=new Date(),h=d.getHours();return`${h%12||12}:${String(d.getMinutes()).padStart(2,'0')}${h<12?'am':'pm'}`};
+const isF=i=>S.off[i]||S.fin[G[i][1]],done=()=>range(30).filter(isF).length;
+const names=a=>a.map(p=>`<b>${E(p.n)}</b> (${p.m})`).join(', ');
+const goal=(k,m,o,win)=>{const n=near(k,m),f=a=>names(a.map(p=>({n:p.n,m:p[m]})));$(o).innerHTML=!S.pl.length?'':S[k]==='0'?'<p>No goals. Three random forfeits.</p>':n?`<p>Closest: ${f(n.a)}. ${win}</p><p>Furthest: ${f(n.z)}. Forfeit.</p>`:''};
+const bets=()=>S.q.filter(q=>q.k==='bet').length;
+// Up to 10 bets of £5 are set aside (a quarter of the pot at most); any not used go to the winner
+const money=()=>{const n=S.pl.length||list().length,pot=n*(+S.buy||0),cap=Math.min(10,Math.floor(pot/20)),used=bets(),net=pot-cap*5,f=x=>Math.round(net*x/5)*5,second=f(.2),third=f(.1),win=f(.1),goal=f(.1);return{n,pot,cap,used,second,third,win,goal,first:pot-used*5-second-third-win-(S.fin['5:30']&&S.g2===''?0:goal)}};
+let lose=[];const outs=()=>{
+ goal('g2','m2','o2',`Wins £${money().goal}.`);
+ $('or').innerHTML=S.reds.map(c=>`<p>${C[c]}: <b>${who(c)}</b></p>`).join('');
+ const hb=(()=>{let b=[],k=[0,0];for(const i of range(30)){const s=G[i][1]==='3pm'&&!isF(i)&&sc(i);if(!s||s[0]===s[1])continue;const d=Math.abs(s[0]-s[1]),w=Math.max(...s),c=C[i*2+(s[0]>s[1]?1:0)];if(d>k[0]||d===k[0]&&w>k[1]){b=[c];k=[d,w]}else if(d===k[0]&&w===k[1])b.push(c)}return b})();
+ $('oh').innerHTML=S.ht===''?(hb.length&&hb.length<7?`<p>Losing by most on your scores: <b>${hb.join(', ')}</b></p>`:''):`<p>${C[S.ht]}: <b>${who(+S.ht)}</b></p>`;
+ const L=range(30).filter(i=>G[i][1]==='3pm'),over=S.fin['3pm'];let best=[],k=[0,0];lose=[];
+ for(const i of L){const s=sc(i);if(!s||s[0]===s[1])continue;const d=Math.abs(s[0]-s[1]),w=Math.max(...s);if(d>k[0]||d===k[0]&&w>k[1]){best=[i];k=[d,w]}else if(d===k[0]&&w===k[1])best.push(i)}
+ if(over)lose=best.map(i=>i*2+(sc(i)[0]>sc(i)[1]?1:0));
+ $('of').innerHTML=!over?'':best.map(i=>{const s=sc(i),w=s[0]>s[1]?0:1;return`<p>${G[i][2]} ${s[0]}-${s[1]} ${G[i][3]}. Prize: <b>${who(i*2+w)}</b>. Forfeits: <b>${who(i*2+1-w)}</b>.</p>`}).join('')+(`<p>The biggest win pays £${money().win}, split between everyone named.</p>`);
+ const T=table(),d=done(),end=d===30;
+ const tie=(x,y)=>x&&y&&x.t===y.t&&x.f===y.f;
+ $('oe').innerHTML=end&&T.length?`<p>Winner: <b>${E(T[0].p.n)}</b>, ${T[0].t} pts. £${money().first}</p>${T[1]?`<p>Second: <b>${E(T[1].p.n)}</b>, ${T[1].t} pts. £${money().second}</p>`:''}${T[2]?`<p>Third: <b>${E(T[2].p.n)}</b>, ${T[2].t} pts. £${money().third}</p>`:''}<p>Bottom: <b>${E(T.at(-1).p.n)}</b>, ${T.at(-1).t} pts. ${host||S.fired.end?E(S.big):''}</p>${T.length>1&&(tie(T[0],T[1])||tie(T[1],T[2])||tie(T[2],T[3])||tie(T.at(-1),T.at(-2)))?'<p>There is a tie on points and goals, so cut cards.</p>':''}`:'';
+ last=end&&T.length?T.at(-1).p:null;btns();
+ $('prog').textContent=`${d} of 30 games finished.${S.su?` Last score at ${S.su}.`:''}`;
+ $('tp').textContent=!T.length?'Do the draw first and the table will appear here.':end?'Final. Level on points is split by goals scored.':`${d} of 30 games finished.${range(30).some(i=>sc(i)&&!isF(i))?' Games still being played count at their latest score.':''}${S.su?` Last score at ${S.su}.`:''} Level on points is split by goals scored.`;
+ set('tb',T.map((x,i)=>`<div class="t${i===0&&T[0].t?' top':''}"><b>${i+1}</b><div><strong>${E(x.p.n)}</strong><p>${x.p.c.map(c=>{const s=sc(c>>1);return C[c]+(S.off[c>>1]?' (off)':s?` ${s[c&1]}-${s[1-(c&1)]}`:'')}).join(', ')}</p></div><b>${x.t}</b></div>`).join(''))};
+let last=null;
+const cnt=()=>{const n=list().length;$('cnt').textContent=!n?'':n>80?'80 players is the limit.':n<2?'You need at least two players.':`${n} players. Each club is shared by about ${Math.max(1,Math.round(n*5/60))}.`;$('deal').disabled=n<2||n>80};
+const key=a=>a==='red'?`red:${RED}:${S.reds.length}`:a==='ft'?'ft:'+lose:a==='leeds'||a==='end'?a:a+':'+S[a];
+const ok=a=>S.pl.length&&(a==='ft'?lose.length:a==='end'?last:a==='leeds'?S.fl.some(f=>f.k==='leeds'):a==='red'?RED!=='':S[a]!=='')&&!S.fired[key(a)];
+const btns=()=>{for(const b of document.querySelectorAll('[data-a]')){const a=b.dataset.a,d=S.fired[key(a)];b.disabled=!ok(a);b.style.opacity=ok(a)?1:.45;b.textContent=d?'Announced':'Announce'}
+ const y=money();$('potl').textContent=`The £5 bet comes up ${y.cap} times at most. ${y.used} used so far.`;
+ $('hb').textContent='£'+(+S.buy||0);$('hs').textContent={0:'',20:'Surprise ones also go to random players every 20 minutes from 2:20pm to 6:20pm.',30:'Surprise ones also go to random players every 30 minutes from 2:30pm to 6pm.',60:'Surprise ones also go to random players every hour from 3pm to 6pm.'}[S.ev]||'';
+ $('pz').innerHTML=y.n<2?'<p class="m">Add players to see the prizes.</p>':`<p>${y.n} players, <strong>£${y.pot}</strong> in the pot.</p>`+[['Winner',y.first,'Includes any bet money not used'],['Second',y.second,''],['Third',y.third,''],['Biggest 3pm win',y.win,'Split if the club is shared'],['Closest to first goal, 5:30',y.goal,'Goes to the winner if there is no goal by 6:30'],[`Bets, ${y.used} of ${y.cap} placed`,y.used*5,'']].map(x=>`<div class="pzr"><span>${x[0]}${x[2]?`<br><span class="m">${x[2]}</span>`:''}</span><b>£${x[1]}</b></div>`).join('')};
+const logs=()=>{const o=S.q.filter(q=>!q.done),d=S.q.filter(q=>q.done).reverse();$('lc').textContent=S.q.length?`${o.length} to do, ${d.length} done.`+(host?' Tick each one off when it is done.':''):'None yet. They appear here as they are drawn.';$('cl').hidden=!o.length;
+ set('log',S.q.length?'<thead><tr><th>Done</th><th>Who</th><th>Forfeit</th></tr></thead><tbody>'+[...o,...d].map(q=>`<tr${q.done?' class="d"':''}><td><input type="checkbox" data-d="${E(q.id)}" aria-label="Done: ${E(q.n)}"${q.done?' checked':''}${host?'':' disabled'}></td><td>${E(q.n)}</td><td><b class="tm">${E(q.at)}</b><br><span>${E(q.t)}</span><br><span class="m">Why: ${E(q.why)}${q.done&&q.da?`. ${q.esc?'Escaped with a quiz question':'Done'} ${E(q.da)}`:''}</span>${q.done?'':`<br><button class="h" data-o="${E(q.id)}">Show again</button>${q.late?`<button class="h" data-e="${E(q.id)}">Quiz question right</button>`:''}`}</td></tr>`).join('')+'</tbody>':'')};
+const least=(a,f)=>{const m=Math.min(...a.map(f));return shuf(a.filter(x=>f(x)===m))[0]};
+// Pick a forfeit for player i: fewest uses first, skipping anything that doesn't suit them
+const make=(i,why,skip,only)=>{const p=S.pl[i],had=S.q.filter(q=>q.p===i),others=(o=>{const h=o.filter(j=>!S.pl[j].aw);return h.length?h:o})(range(S.pl.length).filter(j=>j!==i)),dry=others.filter(j=>!S.pl[j].nd);
+ let o=S.fl.filter(f=>f.t.trim()&&(only?f.k===only:f.k!=='leeds')&&f.t!==skip&&!(f.d&&(p.nd||had.filter(q=>q.f===f.t).length>1))&&!(f.k==='bet'&&bets()>=money().cap)&&!(f.k==='ai'&&/^matt(y|hew)?\b/i.test(p.n))&&!(f.k==='ai'&&S.q.some(q=>q.k==='ai'))&&!(f.k==='shot'&&!dry.length));
+ const DR=f=>f.k==='down'||f.k==='drink',dk=o.filter(DR);if(!only&&dk.length&&(o.length===dk.length||Math.random()<.45))o=dk;else{o=o.filter(f=>!DR(f));const nw=o.filter(f=>!had.some(q=>q.f===f.t));if(nw.length)o=nw}
+ const f=o.length?least(o,f=>S.q.filter(q=>q.f===f.t).length):{k:'',t:"Host's choice."};
+ const to=/\{name\}/.test(f.t)?least(f.k==='shot'?dry:others,j=>S.q.filter(q=>q.to===j).length):null;
+ return{p:i,n:p.n,f:f.t,k:f.k,to,t:f.t.replace(/\{name\}/g,()=>to===null?'someone':S.pl[to].n)+(f.k==='plank'?(p.nd?' Fail and do 10 press-ups.':' Fail and down your drink.'):''),why}};
+let uid=0,fk='';const me=Math.random().toString(36).slice(2,6),nid=()=>Date.now().toString(36)+me+(uid++),add=x=>S.q.push({...x,...(fk?{fk}:{}),by:me,ts:Date.now(),id:nid(),at:clock(),done:0});
+const here=()=>{const h=range(S.pl.length).filter(i=>!S.pl[i].aw);return h.length?h:range(S.pl.length)};
+const rnd=()=>least(here(),i=>S.q.filter(q=>q.p===i).length);
+const GD=()=>{const d=new Date();return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1?d.getHours()*60+d.getMinutes()+d.getSeconds()/60:-1};
+const plan=gl=>{const it=gl.flatMap((g,i)=>g.t.trim()?[i]:[]),tw=it.filter(i=>gl[i].w),n=it.length+tw.length;for(let z=0;z<4000;z++){
+ // ten gaps between the 20-minute surprises, each at least 4 minutes clear of them
+ const gaps=shuf(range(10)),ts=[];for(let i=0;i<n;i++){const g=900+20*gaps[i%10],two=n>10&&(i+10<n||i>=10);let t=two?(i<10?g+4+Math.random()*2:g+13+Math.random()*2):g+4+Math.random()*11;ts.push(Math.min(t,1094))}
+ ts.sort((a,b)=>a-b);if(n>20)return ts.slice(0,20).map((t,j)=>({t:Math.round(t*10)/10,i:it[j%it.length]}));
+ const ord=shuf([...it,...tw]),at={};let good=1;ord.forEach((i,j)=>{if(at[i]!==undefined&&ts[j]-at[i]<60)good=0;at[i]=ts[j]});if(good||z===3999)return ord.map((i,j)=>({t:Math.round(ts[j]*10)/10,i}))}};
+const replan=()=>{const m=GD();if(m<0||m<895)S.plan=plan(S.gl)};
+const every=i=>{const g=S.gl[i];if(!g||!g.t.trim())return;add({p:-1,n:'Everyone',f:g.t,k:'all',to:null,t:g.t,why:'a forfeit for the whole table'})};
+const say=t=>{$('msg').textContent=t;setTimeout(()=>{if($('msg').textContent===t)$('msg').textContent=''},6000)};
+const fire=a=>{if(!ok(a))return;const k=key(a);fk=k;const ix=c=>own(c).map(p=>S.pl.indexOf(p));let l=[],w='';
+ if(a==='g2'){const n=near(a,'m2');if(n){l=n.z.map(p=>S.pl.indexOf(p));w='furthest from the first goal'}else{for(let i=0;i<Math.min(3,S.pl.length);i++)add(make(rnd(),'no goals'))}}
+ else if(a==='red'){l=ix(+RED);w=C[RED]+' red card';S.reds.push(+RED)}
+ else if(a==='ht'){l=ix(+S.ht);w=C[S.ht]+' losing at half-time'}
+ else if(a==='ft'){for(const c of lose)for(const i of ix(c))add(make(i,C[c]+' heaviest defeat'));if(!lose.some(c=>own(c).length))say('Nobody has that club, so no forfeit.')}
+ else if(a==='leeds'){const n=S.pl.map((p,i)=>S.q.filter(q=>q.p===i).length),H=here(),m=Math.min(...H.map(i=>n[i])),t=H.filter(i=>n[i]===m),h=[...S.pl.map(p=>p.n+p.m2).join()].reduce((x,c)=>(x*31+c.charCodeAt(0))>>>0,7);S.q.push({...make(t[h%t.length],'Leeds line-up is out','','leeds'),id:'leeds',fk:'leeds',by:me,ts:Date.now(),at:clock(),done:0})}
+ else if(a==='end'){const t=S.big.trim()||'Do the big forfeit.';add({p:S.pl.indexOf(last),n:last.n,f:t,k:'big',to:null,t,why:'bottom of the table'})}
+ for(const i of l)add(make(i,w));if((a==='red'||a==='ht')&&!l.length)say('Nobody has that club, so no forfeit.');
+ S.fired[k]=1;fk='';if(a==='red')RED='';save();$('red').value=RED;outs();logs();fresh()};
+const offl=()=>$('net').textContent.startsWith('No signal');
+// Alerts: anything in the log this phone has not shown yet
+let seen=new Set(S.q.map(q=>q.id)),wait=[],cur=null,ac=null;const L={snd:false,voi:false};try{Object.assign(L,JSON.parse(localStorage.getItem(K+'s')||'{}'))}catch(e){}
+const unlock=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();if(!spoke&&window.speechSynthesis){spoke=true;speechSynthesis.speak(new SpeechSynthesisUtterance(''))}}catch(e){}};
+for(const x of['pointerdown','keydown'])addEventListener(x,unlock,true);
+const bell=()=>{try{navigator.vibrate?.([300,120,300])}catch(e){}if(!L.snd||!ac||ac.state!=='running')return;for(const at of[0,.45,.9])for(const[f,g]of[[880,.4],[1760,.22],[2637,.14],[3729,.07]]){const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+at;o.frequency.value=f;v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+1.3);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1.4)}};
+let again=false,shut;const next=()=>{again=false;clearTimeout(shut);cur=wait.shift()||null;if(cur&&!host)shut=setTimeout(next,window.TEST?5000:25000);if(!cur){$('al').close();try{window.speechSynthesis?.cancel()}catch(e){}return}
+ $('aw').textContent=(cur.k==='test'?'':`${cur.at} forfeit: `)+cur.why+(wait.length?`. ${wait.length} more to come`:'');$('an').textContent=cur.n;$('at').textContent=cur.t;
+ $('ae').hidden=!(host&&cur.late&&!cur.done);$('as').hidden=['big','test','all'].includes(cur.k);if(!$('al').open)$('al').showModal();bell();
+ const c=cur;if(L.voi&&tts)setTimeout(()=>{if(cur===c)Promise.resolve(tts.speak(c.k==='test'?c.t:c.k==='all'?`Everyone! ${c.t}`:`Forfeit for ${c.n}! ${c.t}`)).catch(()=>{})},1700)};
+const fresh=()=>{if(host&&db&&ready&&(dirty||busy)&&!offl())return;const n=S.q.filter(q=>!seen.has(q.id));wait=wait.filter(w=>!w.id||!S.q.find(q=>q.id===w.id)?.done);if(host&&cur?.id&&!again&&S.q.find(q=>q.id===cur.id)?.done)next();for(const q of n){seen.add(q.id);if(q.done)continue;if(q.k==='leeds'){if(cur)wait.unshift(cur);wait.unshift(q);cur=null}else wait.push(q)}if(!cur&&wait.length)next()};
+const finish=id=>{const q=S.q.find(q=>q.id===id);if(q){q.done=1;q.da=clock();save();logs()}};
+$('ad').onclick=()=>{if(host)finish(cur.id);next()};$('ln').onclick=()=>next();$('al').oncancel=e=>{e.preventDefault();next()};
+$('as').onclick=()=>{const q=S.q.find(q=>q.id===cur?.id);if(!q)return;const x=make(q.p,q.why,q.f);Object.assign(q,x);if(q.late)q.t+=LATE;save();logs();btns();wait.unshift(q);next()};
+const clip=async(b,t,o='Copy for WhatsApp')=>{try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(x){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent=o,2000)};
+$('ac').onclick=e=>clip(e.target,`*FORFEIT: ${cur.n}*${cur.at?' at '+cur.at:''}\n${cur.t}\n(${cur.why})`);
+$('log').onclick=e=>{const d=e.target.dataset;if(d.e)escq(d.e);if(d.o){const q=S.q.find(q=>q.id===d.o);if(q){wait.unshift(q);next()}}};
+$('log').onchange=e=>{const q=S.q.find(q=>q.id===e.target.dataset.d);if(q){q.done=e.target.checked?1:0;q.da=q.done?clock():'';if(!q.done)q.esc=0;save();logs()}};
+$('cl').onclick=e=>clip(e.target,'*Forfeits still to do*\n'+S.q.filter(q=>!q.done).map(q=>`${q.at} *${q.n}*: ${q.t} (${q.why})`).join('\n'),'Copy the list for WhatsApp');
+$('now').onclick=()=>{if(!S.pl.length)return say('Deal the clubs first.');add(make(rnd(),'surprise forfeit'));save();btns();logs();fresh()};
+$('nowe').onclick=()=>{const c=S.gl.map((g,i)=>i).filter(i=>S.gl[i].t.trim());if(!S.pl.length||!c.length)return say('Deal the clubs first.');every(least(c,i=>S.q.filter(q=>q.f===S.gl[i].t).length));save();logs();fresh()};
+$('test').onclick=()=>{unlock();wait.push({id:'',k:'test',n:'Test',t:'If you can hear this at the bar, you are ready.',why:'Just a test'});if(!cur)next()};
+for(const k of['snd','voi']){$(k).checked=L[k];$(k).onchange=e=>{L[k]=e.target.checked;try{localStorage.setItem(K+'s',JSON.stringify(L))}catch(x){}}}
+$('day').addEventListener('click',e=>{const a=e.target.dataset?.a;if(a)fire(a)});
+const SY=window.speechSynthesis,tts=SY?{stop:()=>SY.cancel(),speak:t=>{SY.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.95;SY.speak(u)}}:null;let spoke=false;
+if(!SY)$('voi').closest('label').hidden=true;
+// The clock only runs the game on 1 January 2027
+const jit=Math.random()*9000,born=Date.now();let lock=null,lockAt=0;
+const tick=()=>{const d=new Date(),day=d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1;if(!day||!host||!ready||!S.pl.length)return;
+ const m=(d-new Date(2027,0,1)-jit)/6e4,ev=+S.ev;let ch=0;
+ if(d.getHours()*60+d.getMinutes()>=1125&&m<1165&&!S.fired.leeds){fire('leeds')}
+ if(ev&&m>=840&&m<1110){const slot=840+Math.floor((m-840)/ev)*ev,k='t:'+slot;if(slot>840&&!S.fired[k]&&m-slot<ev/2){S.fired[k]=1;fk=k;add(make(rnd(),'surprise forfeit'));fk='';ch=1}}
+ S.plan.forEach((e,j)=>{const k='e:'+j;if(m>=e.t&&m<e.t+8&&!S.fired[k]){S.fired[k]=1;fk=k;every(e.i);fk='';ch=1}});
+ for(const[t,a,x]of[[945,'ht','Half-time. Pick the club losing by most.'],[1015,'ft','Full time. Check the 3pm scores and mark the games as over.'],[1110,'end','Lock the Burnley score, then announce the winner and the big forfeit.']])if(m>=t&&m<t+15&&!S.fired['n:'+a]&&!Object.keys(S.fired).some(f=>f===a||f.startsWith(a+':'))){S.fired['n:'+a]=1;ch=1;say(x);wait.push({id:'',k:'test',n:'Host',t:x,why:'Reminder'});if(!cur)next()}
+ if(ch){save();btns();logs();fresh()}
+ if(!lock&&document.visibilityState==='visible'&&Date.now()>lockAt&&(lockAt=Date.now()+60000))navigator.wakeLock?.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>lock=null)}).catch(()=>{lock=null})};
+setInterval(tick,250);
+const drawF=()=>{set('gl',S.gl.map((g,i)=>`<div class="f"><textarea id="e-${i}" data-i="${i}" rows="2" aria-label="Forfeit for everyone">${E(g.t)}</textarea><div class="r"><label class="chk"><input type="checkbox" data-c="${i}"${g.w?' checked':''}>Twice</label><button class="h" data-x="${i}">Remove</button></div></div>`).join(''));$('gc').textContent=`${S.gl.filter(g=>g.t.trim()).reduce((n,g)=>n+(g.w?2:1),0)} will come up over the afternoon.`;set('fl',S.fl.map((f,i)=>`<div class="f"><textarea id="f-${i}" data-i="${i}" rows="2" aria-label="Forfeit">${E(f.t)}</textarea><div class="r">${f.k==='leeds'?'<span class="m">Once only, at 6:45pm exactly</span>':f.k==='ai'?'<span class="m">Once only, at any time</span>':f.k==='bet'?'<span class="m">£5 from the pot, 10 times at most</span>':f.k==='drink'?'<span class="m">Comes up often. A sip of anything counts</span>':f.k==='plank'?'<span class="m">Fail and down your drink, or 10 press-ups if not drinking</span>':`<label class="chk"><input type="checkbox" data-c="${i}"${f.d?' checked':''}>They have to drink</label>`}<button class="h" data-x="${i}">Remove</button></div></div>`).join(''))};
+$('fl').oninput=e=>{const d=e.target.dataset;if(d.i)S.fl[d.i].t=e.target.value;if(d.c)S.fl[d.c].d=e.target.checked?1:0;save()};
+$('fl').onclick=e=>{const x=e.target.dataset.x;if(x){S.fl.splice(x,1);save();drawF()}};
+$('gl').oninput=e=>{const d=e.target.dataset;if(d.i)S.gl[d.i].t=e.target.value;if(d.c){S.gl[d.c].w=e.target.checked?1:0;replan();drawF()}save()};
+$('gl').onclick=e=>{const x=e.target.dataset.x;if(x){S.gl.splice(x,1);replan();save();drawF()}};
+$('addg').onclick=()=>{S.gl.push({t:''});replan();save();drawF();$('e-'+(S.gl.length-1)).focus()};
+$('addf').onclick=()=>{S.fl.push({k:'',t:''});save();drawF();$('f-'+(S.fl.length-1)).focus()};
+$('ev').onchange=e=>{S.ev=e.target.value;save();btns()};
+const SL=[['3pm','3pm games are over'],['5:30','Lock the Burnley score at 6:30pm']];
+const fins=()=>{set('fin',SL.map(([k,t])=>`<button data-fin="${k}"${S.fin[k]?'':' class="go"'}>${S.fin[k]?'Undo: ':''}${t}</button>`).join(''))};
+const nm=(i,j)=>host&&!S.off[i]?`<button class="gb" data-goal="${i*2+j}" aria-label="Goal for ${G[i][2+j]}">${G[i][2+j]}</button>`:`<span>${G[i][2+j]}</span>`;
+const aways=()=>{const a=range(S.pl.length).filter(i=>S.pl[i].aw);set('ls',a.length?a.map(i=>`<button data-ar="${i}">${E(S.pl[i].n)} has arrived</button>`).join(''):'')};
+const vals=()=>{for(const e of $('gs').querySelectorAll('input')){const v=String(S.sc[e.dataset.g]?.[e.dataset.j]??'');if(e!==document.activeElement&&e.value!==v)e.value=v}};
+let was=null;const all=()=>{
+ const on=S.pl.length>0;if(on!==was){$('how').open=!on;was=on}$('pre').hidden=on||!host;$('nod').hidden=on||host;$('post').hidden=!on;
+ for(const k of['names','big','buy','ev'])$(k).value=S[k];
+ for(const k of['g2'])$(k).value=S[k]==='0'?'':S[k];cnt();drawF();logs();
+ if(on){$('sum').textContent=`${S.pl.length} players, five clubs each.`+(host?' Tap a name to change it.':'');
+ set('pl',S.pl.map((p,i)=>`<div><input id="n-${i}" data-i="${i}" aria-label="Player name"${host?'':' readonly'} value="${E(p.n)}"><p>${p.c.map(c=>C[c]).join(', ')}</p><p class="m">Goal minute: ${p.m2} in the 5:30 game</p><label class="chk h"><input type="checkbox" data-nd="${i}"${p.nd?' checked':''}>Not drinking</label><label class="chk h"><input type="checkbox" data-aw="${i}"${p.aw?' checked':''}>Not here yet</label></div>`).join(''))}
+ const ops='<option value="">Choose a club</option>'+range(60).filter(c=>G[c>>1][1]==='3pm').sort((a,b)=>C[a].localeCompare(C[b])).map(c=>`<option value="${c}">${C[c]}</option>`).join('');
+ set('red',ops);set('ht',ops);$('ht').value=S.ht;$('red').value=RED;
+ set('off','<option value="">Choose a game</option>'+G.map((g,i)=>`<option value="${i}">${S.off[i]?'Undo: ':''}${g[2]} v ${g[3]}</option>`).join(''));
+ set('gs',[1,2,3].map(d=>`<h3>${DIV[d]}</h3>`+G.map((g,i)=>g[0]!==d?'':`<div class="g">${nm(i,0)}${S.off[i]?'<em>Off</em>':[0,1].map(j=>`<input id="s-${i}-${j}" data-g="${i}" data-j="${j}" inputmode="numeric" maxlength="2"${host?'':' readonly'} aria-label="${g[2+j]} goals">`).join('')}${nm(i,1)}</div>`).join('')).join(''));vals();
+ fins();aways();outs();for(const e of document.querySelectorAll('#draw input,#fo input,#fo textarea')){e.readOnly=!host;if(e.type==='checkbox')e.disabled=!host}};
+const show=t=>{tab=t;for(const b of $('tabs').children){const s=b.dataset.t===t;b.setAttribute('aria-selected',s);$(b.dataset.t).hidden=!s}};
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){show(t);scrollTo(0,Math.min(scrollY,document.querySelector('header').offsetHeight))}};
+for(const k of['names','big','buy'])$(k).oninput=e=>{S[k]=e.target.value;save();if(k==='names')cnt();outs()};
+$('deal').onclick=()=>{const n=list();if(n.length<2||n.length>80)return;const b=shuf(range(90));S.gen=Date.now();S.plan=plan(S.gl);
+ S.pl=n.map((x,i)=>({id:nid(),n:x,c:[],m2:b[i]+1,nd:S.nds.includes(x)?1:0}));for(let r=1;r<6;r++)for(const p of shuf(S.pl)){const n=range(60).map(c=>own(c).length),f=range(60).filter(c=>!p.c.includes(c));p.c.push(least(f,c=>n[c]))}save();all()};
+$('redo').onclick=e=>{const b=e.target;if(!arm){arm=setTimeout(()=>{arm=0;b.textContent='Start again'},4000);b.textContent='Tap again to wipe the draw, scores and forfeits done';return}clearTimeout(arm);arm=0;b.textContent='Start again';S={...blank(),gen:Date.now(),names:S.pl.map(p=>p.n).join('\n'),nds:S.pl.filter(p=>p.nd).map(p=>p.n),buy:S.buy,big:S.big,ev:S.ev,fl:S.fl,gl:S.gl};seen=new Set();save();all()};
+$('addl').onclick=()=>{const n=$('late').value.trim();if(!n||S.pl.length>=80)return;const f=k=>shuf(range(90).map(x=>x+1).filter(x=>!S.pl.some(p=>p[k]===x)))[0];S.pl.push({id:nid(),n,c:five([]),m2:f('m2'),nd:0});$('late').value='';if(isLate())lateF(S.pl.length-1);save();all();fresh()};
+$('pl').oninput=e=>{const i=e.target.dataset.i;if(i===undefined)return;S.pl[i].n=e.target.value;save();outs()};
+const LATE=" Or get one of Beth's quiz questions right to escape it.";
+const isLate=()=>{const d=new Date();return d.getFullYear()===2027&&d.getMonth()===0&&d.getDate()===1&&d.getHours()*60+d.getMinutes()>=930};
+const lateF=i=>{const x=make(i,'arrived late, at '+clock());add({...x,late:1,t:x.t+LATE})};
+const arrive=i=>{const p=S.pl[i];if(!p.aw)return;p.aw=0;if(isLate())lateF(i);else say(p.n+' is here.');save();all();fresh()};
+$('ls').onclick=e=>{const i=e.target.dataset.ar;if(i!==undefined)arrive(+i)};
+const escq=id=>{const q=S.q.find(q=>q.id===id);if(q){q.done=1;q.esc=1;q.k='esc';q.da=clock();save();logs();btns()}};
+$('ae').onclick=()=>{escq(cur.id);next()};
+$('pl').onchange=e=>{const w=e.target.dataset.aw;if(w!==undefined){if(e.target.checked){S.pl[w].aw=1;save();aways()}else arrive(+w);return}const i=e.target.dataset.nd;if(i){S.pl[i].nd=e.target.checked?1:0;save()}};
+$('copy').onclick=e=>clip(e.target,"New Year's Day pub draw\n\n"+S.pl.map(p=>`*${p.n}*: ${p.c.map(c=>C[c]).join(', ')} (goal minute ${p.m2})`).join('\n'));
+for(const[k,b]of[['g2','n2']]){$(k).oninput=e=>{const v=e.target.value.replace(/\D/g,'');e.target.value=v;S[k]=+v>0?String(Math.min(90,+v)):'';save();outs()};$(b).onclick=()=>{S[k]='0';$(k).value='';save();outs()}}
+$('red').onchange=e=>{RED=e.target.value;outs()};
+$('ht').onchange=e=>{S.ht=e.target.value;save();outs()};
+$('off').onchange=e=>{const i=e.target.value;if(i==='')return;if(S.off[i])delete S.off[i];else S.off[i]=1;save();all()};
+let ask='';const put=i=>{for(const j of[0,1]){const e=$(`s-${i}-${j}`);if(e&&e.value!==S.sc[i][j])e.value=S.sc[i][j]}S.su=clock();save();outs()};
+$('gs').oninput=e=>{const d=e.target.dataset;if(!d.g)return;const v=e.target.value.replace(/\D/g,''),x=S.sc[d.g]??=['',''];x[d.j]=v;if(v!==''&&x[1-d.j]==='')x[1-d.j]='0';put(+d.g)};
+$('gs').onclick=e=>{const c=e.target.dataset.goal;if(c===undefined||!host)return;const i=c>>1,x=S.sc[i]??=['',''];x[c&1]=String((+x[c&1]||0)+1);if(x[1-(c&1)]==='')x[1-(c&1)]='0';put(i);$('fm').textContent=`${clock()}: goal for ${C[c]}. ${G[i][2]} ${x[0]}-${x[1]} ${G[i][3]}.`};
+$('fin').onclick=e=>{const k=e.target.dataset.fin;if(!k)return;if(S.fin[k]){delete S.fin[k];ask='';$('fm').textContent=''}else{const b=range(30).filter(i=>G[i][1]===k&&!S.off[i]&&!sc(i));if(b.length&&ask!==k){ask=k;$('fm').textContent=`${b.length===1?'1 game has':b.length+' games have'} no score and will count as 0-0: ${b.map(i=>G[i][2]).join(', ')}. Tap again if that is right.`;return}
+ for(const i of b)S.sc[i]=['0','0'];S.fin[k]=1;ask='';$('fm').textContent=k==='3pm'?'Done. Now tap Announce under Full time on the Live tab.':'Done.'}S.su=clock();save();all()};
+const role=h=>{const c=h!==host;host=h;document.body.classList.toggle('v',!h);$('login').textContent=h?'Leave admin':'Admin';$('ad').textContent=h?'Done':'OK';$('ln').hidden=!h;$('snd').checked=L.snd;$('voi').checked=L.voi;if(!h&&c){S=cl(T||blank());dirty=false}all();netmsg('');if(c&&!h)show('day')};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(late&&!typing())render()},60));
+$('qrb').onclick=()=>$('qr').showModal();$('qrx').onclick=()=>$('qr').close();
+$('login').onclick=()=>{if(host){try{localStorage.removeItem(K+'h')}catch(e){}db.leave();role(false);return}$('pinm').textContent='';$('pw').value='';$('pin').showModal()};$('pinx').onclick=()=>$('pin').close();
+$('pinf').onsubmit=async e=>{e.preventDefault();$('pinm').textContent='Checking...';try{await db.join($('pw').value.trim());$('pw').value='';$('pin').close();try{localStorage.setItem(K+'h','1')}catch(x){}ready=false;S=blank();base=blank();dirty=false;role(true);db.admin(take)}catch(x){$('pinm').textContent=/permission/i.test(x?.code||x)?'That PIN is not right.':'Could not check the PIN. Try again when you have signal.'}};
+document.body.classList.add('v');all();show('day');$('net').textContent='Connecting...';
+// Notifications that arrive when the phone is locked
+{const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,can='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+ const steps=a=>{$('ns').hidden=!a;$('ns').innerHTML=(a||[]).map(x=>`<li>${x}</li>`).join('')},KEY=window.PUSHKEY,b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ const on=async()=>{const g=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const u=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(KEY)});await db.sub(u.endpoint);return u};
+ const panel=force=>{if(!KEY)return;$('nob').hidden=false;let no=0,done=0;try{no=localStorage.getItem(K+'nx');done=localStorage.getItem(K+'np')}catch(e){}
+  $('ng').hidden=true;steps(null);
+  if(ios&&!app){$('nt').textContent='On an iPhone, do this first. It takes about 20 seconds:';steps(['Tap the <b>Share</b> button in your browser (a square with an arrow pointing up). You may need to tap the three dots first.','Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.','Close this page and open the new <b>Pub draw</b> icon on your Home Screen.','Tap <b>Turn on notifications</b>, then <b>Allow</b>.'])}
+  else if(!can){$('nt').textContent='This browser cannot do notifications. Open this page in Chrome on Android, or Safari on an iPhone.'}
+  else if(Notification.permission==='denied'){$('nt').textContent='Notifications are blocked for this page. Turn them on in your phone settings for this site or the Pub draw app, then open it again.'}
+  else if(Notification.permission==='granted'&&done){$('nt').textContent='Notifications are on. Each forfeit will show on your phone, even when it is locked.';if(!force){$('nb').hidden=true;on().catch(()=>{});return}}
+  else{$('nt').textContent='Forfeits will show on your phone, even when it is locked. Tap the button, then tap Allow.';$('ng').hidden=false}
+  $('nx').textContent=force||done?'Close':'Not now';$('nb').hidden=!!no&&!force};
+ $('ng').onclick=async()=>{const b=$('ng');b.disabled=true;try{if(await Notification.requestPermission()!=='granted'){panel(true);return}await on();try{localStorage.setItem(K+'np','1')}catch(e){}const g=await navigator.serviceWorker.ready;g.showNotification('You are all set',{body:'Forfeits will show up like this.',icon:'icon-192.png'});panel(true)}catch(e){$('nt').textContent='That did not work. Check your signal and try again.'}finally{b.disabled=false}};
+ $('nx').onclick=()=>{$('nb').hidden=true;try{localStorage.setItem(K+'nx','1')}catch(e){}};$('nob').onclick=()=>{panel(true);scrollTo(0,0)};window.notePanel=panel}
+window.startGame=async d=>{notePanel();db=d;let f=false;try{f=localStorage.getItem(K+'h')==='1'}catch(e){}if(f){role(true);$('net').textContent='Connecting...';if(await db.resume()){db.admin(take);return}ready=false;role(false)}role(false);$('net').textContent='Connecting...';db.watch(t=>{if(!host){take(t);netmsg('')}},()=>{$('net').textContent='Cannot reach the game. Check your signal.'})};
+if(window.testBackend)startGame(window.testBackend);
+}</script>
+<script type="module">
+if(!window.testBackend){
+const V='https://www.gstatic.com/firebasejs/10.14.1/';
+const [{initializeApp},A,F]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(x=>import(V+x)));
+const app=initializeApp({apiKey:'AIzaSyBTSlVrSd_w97EKRUGfuNVZ5IoZlyzVyAY',authDomain:'wc-2026-score-predictor.firebaseapp.com',projectId:'wc-2026-score-predictor'}),auth=A.getAuth(app),fs=F.getFirestore(app);
+const pub=F.doc(fs,'pubdraw/state'),prv=F.doc(fs,'pubdraw/private'),P=['fl','gl','plan','big','ev','names','nds'],un=[],dj=s=>s.exists()?JSON.parse(s.data().json):null;
+const split=o=>{const a={},b={};for(const k in o)(P.includes(k)?b:a)[k]=o[k];if(a.fired&&a.fired.end)a.big=o.big;b.rev=o.rev;return[JSON.stringify(a),JSON.stringify(b)]};
+const adm=()=>F.doc(fs,'pubdrawadmins/'+auth.currentUser.uid);
+const HOOK='';
+startGame({
+ push:async()=>{if(!HOOK)return;try{await fetch(HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:await auth.currentUser.getIdToken()})}catch(e){}},
+ sub:async e=>{const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(e)))].map(x=>x.toString(16).padStart(2,'0')).join('');await F.setDoc(F.doc(fs,'pubdrawsubs/'+h),{e})},
+ watch:(cb,er)=>un.push(F.onSnapshot(pub,s=>cb(dj(s)),er)),
+ admin:cb=>{let a,b;const go=()=>{if(a!==undefined&&b!==undefined&&a?.rev===b?.rev)cb(a||b?{...a,...b}:null)};un.push(F.onSnapshot(pub,s=>{a=dj(s);go()}),F.onSnapshot(prv,s=>{b=dj(s);go()}))},
+ txn:fn=>F.runTransaction(fs,async t=>{const [x,y]=[await t.get(pub),await t.get(prv)],a=dj(x),b=dj(y),[p,q]=split(fn(a||b?{...a,...b}:null));if(p!==x.data()?.json)t.set(pub,{json:p});if(q!==y.data()?.json)t.set(prv,{json:q})}),
+ join:async pin=>{await auth.authStateReady();if(!auth.currentUser)await A.signInAnonymously(auth);await F.setDoc(adm(),{pin})},
+ resume:async()=>{await auth.authStateReady();if(!auth.currentUser)return false;try{await F.getDoc(prv);return true}catch(e){return e.code!=='permission-denied'}},
+ leave:()=>{while(un.length)un.pop()();F.onSnapshot(pub,()=>{});location.reload()}
+});
+}
+</script></body></html>
